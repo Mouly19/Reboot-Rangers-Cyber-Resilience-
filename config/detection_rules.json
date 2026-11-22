@@ -1,0 +1,46 @@
+{
+  "max_recovery_retries": 2,
+  "fail_closed_on_validation_error": true,
+  "auto_remediate_severities": ["CRITICAL", "HIGH"],
+  "require_all_checks_before_restore": true,
+  "decoy_cpu_threshold_note": 80.0,
+  "severity_weights": {
+    "unauthorized_process": "CRITICAL",
+    "unauthorized_port": "HIGH",
+    "config_hash_mismatch": "HIGH",
+    "outdated_image": "MEDIUM",
+    "health_check_failure": "HIGH"
+  },
+  "known_suspicious_processes": [
+    "xmrig_miner",
+    "nc_reverse_shell",
+    "debug_shell",
+    "beacon_agent",
+    "cryptominer",
+    "telnetd",
+    "reverse_shell",
+    "netcat",
+    "backdoor_svc"
+  ],
+  "suspicious_process_keywords": [
+    "miner",
+    "xmrig",
+    "shell",
+    "netcat",
+    "nc_",
+    "beacon",
+    "backdoor",
+    "trojan",
+    "malware",
+    "rootkit",
+    "exploit",
+    "suspicious",
+    "unknown",
+    "telnet",
+    "keylogger",
+    "cobalt",
+    "ngrok",
+    "c2_"
+  ],
+  "known_suspicious_ports": [21, 23, 1337, 4444, 5555, 6666, 6667, 9001, 12345, 31337]
+}

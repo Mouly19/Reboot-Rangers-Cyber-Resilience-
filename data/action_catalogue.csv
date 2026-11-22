@@ -1,0 +1,7 @@
+action_id,action_name,trigger_condition,approval_required,auto_execute,risk_level,expected_result
+ACT-001,QUARANTINE_AND_DRAIN,confirmed_compromise_or_critical_drift,false,true,LOW,Remove workload from load balancer pool and isolate network ingress/egress
+ACT-002,REBUILD_FROM_BASELINE,resource_quarantined,false,true,MEDIUM,Terminate tainted instance and provision clean artifact matching approved image and config hash
+ACT-003,RUN_MANDATORY_VALIDATION,rebuild_completed,false,true,LOW,Verify image version, config hash, allowed ports, allowed processes, and health checks all pass
+ACT-004,RETURN_TO_SERVICE,all_validation_checks_passed,false,true,LOW,Re-register validated resource into load balancer pool and mark status HEALTHY
+ACT-005,FAIL_CLOSED_ROLLBACK_AND_ESCALATE,validation_failed_or_max_retries_exceeded,false,true,HIGH,Keep resource quarantined out of load balancer, snapshot failure evidence, and escalate to SecOps
+ACT-006,LOG_DECOY_NO_OP,resource_anomaly_within_baseline,false,true,LOW,Record telemetry spike in audit trail without triggering destructive quarantine

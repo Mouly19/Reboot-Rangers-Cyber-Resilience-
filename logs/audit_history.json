@@ -1,0 +1,59 @@
+[
+  {
+    "id": 2,
+    "timestamp": "2026-11-20T10:12:01.619Z",
+    "resource_id": "order-api-vm-01",
+    "stage": "DETECTION",
+    "trigger_reason": "Unauthorized/suspicious open ports detected: 4444, 31337 (allowed: 443, 8080); Suspicious/unauthorized services active: xmrig_miner, nc_reverse_shell; Outdated image xyz/order-api:1.8.2 (approved baseline: xyz/order-api:2.4.1); Config hash sha256:bad991c4e2a... mismatches approved sha256:9f84c2a1b7d...; Health checks failing/degraded: http_health:FAIL, db_connectivity:DEGRADED",
+    "action_taken": "DETECT_COMPROMISE",
+    "result": "SEVERITY_CRITICAL",
+    "rollback_decision": "NONE",
+    "details": {
+      "findings": [
+        {
+          "type": "unauthorized_port",
+          "severity": "HIGH",
+          "detail": "Unauthorized/suspicious open ports detected: 4444, 31337 (allowed: 443, 8080)"
+        },
+        {
+          "type": "unauthorized_process",
+          "severity": "CRITICAL",
+          "detail": "Suspicious/unauthorized services active: xmrig_miner, nc_reverse_shell"
+        },
+        {
+          "type": "outdated_image",
+          "severity": "MEDIUM",
+          "detail": "Outdated image xyz/order-api:1.8.2 (approved baseline: xyz/order-api:2.4.1)"
+        },
+        {
+          "type": "config_hash_mismatch",
+          "severity": "HIGH",
+          "detail": "Config hash sha256:bad991c4e2a... mismatches approved sha256:9f84c2a1b7d..."
+        },
+        {
+          "type": "health_check_failure",
+          "severity": "HIGH",
+          "detail": "Health checks failing/degraded: http_health:FAIL, db_connectivity:DEGRADED"
+        }
+      ]
+    },
+    "prev_hash": "1f2313141a358ac4f064a605090708e3375c8989ab36a557305c3a628249c07a",
+    "entry_hash": "8ce6da1d143f04080da7647116c383248904e41924c39ce8b9b69d79455a42ff"
+  },
+  {
+    "id": 1,
+    "timestamp": "2026-11-20T10:12:01.618Z",
+    "resource_id": "SYSTEM",
+    "stage": "SIMULATION",
+    "trigger_reason": "Operator requested clean simulation replay from baseline telemetry",
+    "action_taken": "RESET_SIMULATION_STATE",
+    "result": "TELEMETRY_RELOADED",
+    "rollback_decision": "NONE",
+    "details": {
+      "simulation_id": "xyz-sim-20261120",
+      "policy_sha256": "7a7782a23f654195"
+    },
+    "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "entry_hash": "1f2313141a358ac4f064a605090708e3375c8989ab36a557305c3a628249c07a"
+  }
+]

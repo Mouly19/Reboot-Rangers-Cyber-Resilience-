@@ -1,0 +1,68 @@
+{
+  "organization": "Reboot Rangers",
+  "environment": "customer-order-portal-sim",
+  "baseline_version": "2026.11.20-r4",
+  "mandatory_validation_checks": [
+    "image_version_match",
+    "config_hash_match",
+    "unauthorized_ports_absent",
+    "unauthorized_processes_absent",
+    "health_endpoints_pass"
+  ],
+  "workloads": {
+    "order-api-vm-01": {
+      "resource_type": "VM",
+      "service_name": "Customer Order API",
+      "approved_image": "xyz/order-api:2.4.1",
+      "approved_config_hash": "sha256:9f84c2a1b7d30e48a1c6f52d8e94b10a",
+      "allowed_ports": [443, 8080],
+      "allowed_processes": ["systemd", "node_exporter", "order-api", "gunicorn"],
+      "required_health_checks": ["http_health", "db_connectivity", "tls_cert"]
+    },
+    "checkout-ctr-02": {
+      "resource_type": "Container",
+      "service_name": "Checkout Microservice",
+      "approved_image": "xyz/checkout-svc:2.1.0",
+      "approved_config_hash": "sha256:4a72e819f0c3b65d91e2a74c5b80f31e",
+      "allowed_ports": [8443],
+      "allowed_processes": ["containerd-shim", "checkout-worker", "envoy-sidecar"],
+      "required_health_checks": ["http_health", "payment_gateway", "tls_cert"]
+    },
+    "order-web-vm-03": {
+      "resource_type": "VM",
+      "service_name": "Customer Portal Frontend",
+      "approved_image": "xyz/portal-web:3.2.0",
+      "approved_config_hash": "sha256:7c19d4f2a8b5603e12f9c48a7d65e20b",
+      "allowed_ports": [80, 443],
+      "allowed_processes": ["systemd", "nginx", "portal-ssr", "node_exporter"],
+      "required_health_checks": ["http_health", "cdn_origin", "tls_cert"]
+    },
+    "inventory-ctr-04": {
+      "resource_type": "Container",
+      "service_name": "Inventory Sync Worker",
+      "approved_image": "xyz/inventory-sync:2.0.4",
+      "approved_config_hash": "sha256:3e51b9a6c4f8207d19e3b52a6c40d87f",
+      "allowed_ports": [8082],
+      "allowed_processes": ["containerd-shim", "inventory-sync", "catalog-indexer"],
+      "required_health_checks": ["http_health", "queue_depth"]
+    },
+    "auth-gateway-vm-05": {
+      "resource_type": "VM",
+      "service_name": "Identity & Session Gateway",
+      "approved_image": "xyz/auth-gw:4.1.2",
+      "approved_config_hash": "sha256:6d04f8c2e1a9753b48c1d60e9f23a75c",
+      "allowed_ports": [443, 9443],
+      "allowed_processes": ["systemd", "envoy", "auth-gw", "node_exporter"],
+      "required_health_checks": ["http_health", "jwks_endpoint", "tls_cert"]
+    },
+    "payment-relay-ctr-06": {
+      "resource_type": "Container",
+      "service_name": "Payment Webhook Relay",
+      "approved_image": "xyz/payment-relay:1.6.3",
+      "approved_config_hash": "sha256:1b87e3c5d9a2406f73e8b14c2d95a60e",
+      "allowed_ports": [8444],
+      "allowed_processes": ["containerd-shim", "payment-relay", "sig-verifier"],
+      "required_health_checks": ["http_health", "webhook_sig"]
+    }
+  }
+}

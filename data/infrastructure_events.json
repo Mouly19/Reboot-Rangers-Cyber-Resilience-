@@ -1,0 +1,131 @@
+{
+  "simulation_id": "xyz-sim-20261120",
+  "captured_at": "2026-11-20T09:15:00Z",
+  "load_balancer_pool": "xyz-order-portal-alb",
+  "resources": [
+    {
+      "resource_id": "order-api-vm-01",
+      "resource_type": "VM",
+      "service_name": "Customer Order API",
+      "region": "sim-ap-south-1a",
+      "ip_address": "10.24.12.14",
+      "in_load_balancer": true,
+      "image": "xyz/order-api:1.8.2",
+      "config_hash": "sha256:bad991c4e2a00419f77e22c0d11a84ff",
+      "open_ports": [443, 8080, 4444, 31337],
+      "running_processes": ["systemd", "node_exporter", "order-api", "xmrig_miner", "nc_reverse_shell"],
+      "cpu_percent": 94.2,
+      "memory_percent": 88.7,
+      "health_checks": {
+        "http_health": "FAIL",
+        "db_connectivity": "DEGRADED",
+        "tls_cert": "PASS"
+      },
+      "event_note": "Outdated image, unexpected outbound shell process and unauthorized ports 4444, 31337 detected",
+      "simulate_validation_failure": false
+    },
+    {
+      "resource_id": "checkout-ctr-02",
+      "resource_type": "Container",
+      "service_name": "Checkout Microservice",
+      "region": "sim-ap-south-1b",
+      "ip_address": "10.24.18.22",
+      "in_load_balancer": true,
+      "image": "xyz/checkout-svc:1.9.0",
+      "config_hash": "sha256:drift7710a9e43b21c88f01a49e6b20c",
+      "open_ports": [8443, 9001],
+      "running_processes": ["containerd-shim", "checkout-worker", "debug_shell"],
+      "cpu_percent": 76.4,
+      "memory_percent": 72.1,
+      "health_checks": {
+        "http_health": "FAIL",
+        "payment_gateway": "FAIL",
+        "tls_cert": "PASS"
+      },
+      "event_note": "Configuration drift, unauthorized debug port 9001 and outdated container image",
+      "simulate_validation_failure": false
+    },
+    {
+      "resource_id": "order-web-vm-03",
+      "resource_type": "VM",
+      "service_name": "Customer Portal Frontend",
+      "region": "sim-ap-south-1a",
+      "ip_address": "10.24.12.19",
+      "in_load_balancer": true,
+      "image": "xyz/portal-web:3.2.0",
+      "config_hash": "sha256:7c19d4f2a8b5603e12f9c48a7d65e20b",
+      "open_ports": [80, 443],
+      "running_processes": ["systemd", "nginx", "portal-ssr", "node_exporter"],
+      "cpu_percent": 28.4,
+      "memory_percent": 41.0,
+      "health_checks": {
+        "http_health": "PASS",
+        "cdn_origin": "PASS",
+        "tls_cert": "PASS"
+      },
+      "event_note": "Nominal baseline state",
+      "simulate_validation_failure": false
+    },
+    {
+      "resource_id": "inventory-ctr-04",
+      "resource_type": "Container",
+      "service_name": "Inventory Sync Worker",
+      "region": "sim-ap-south-1c",
+      "ip_address": "10.24.21.08",
+      "in_load_balancer": true,
+      "image": "xyz/inventory-sync:2.0.4",
+      "config_hash": "sha256:3e51b9a6c4f8207d19e3b52a6c40d87f",
+      "open_ports": [8082],
+      "running_processes": ["containerd-shim", "inventory-sync", "catalog-indexer"],
+      "cpu_percent": 82.6,
+      "memory_percent": 68.5,
+      "health_checks": {
+        "http_health": "PASS",
+        "queue_depth": "PASS"
+      },
+      "event_note": "Decoy event: elevated CPU during scheduled catalog re-index; all baseline invariants valid",
+      "simulate_validation_failure": false
+    },
+    {
+      "resource_id": "auth-gateway-vm-05",
+      "resource_type": "VM",
+      "service_name": "Identity & Session Gateway",
+      "region": "sim-ap-south-1b",
+      "ip_address": "10.24.14.05",
+      "in_load_balancer": true,
+      "image": "xyz/auth-gw:4.1.2",
+      "config_hash": "sha256:6d04f8c2e1a9753b48c1d60e9f23a75c",
+      "open_ports": [443, 9443],
+      "running_processes": ["systemd", "envoy", "auth-gw", "node_exporter"],
+      "cpu_percent": 34.1,
+      "memory_percent": 46.2,
+      "health_checks": {
+        "http_health": "PASS",
+        "jwks_endpoint": "PASS",
+        "tls_cert": "PASS"
+      },
+      "event_note": "Nominal baseline state",
+      "simulate_validation_failure": false
+    },
+    {
+      "resource_id": "payment-relay-ctr-06",
+      "resource_type": "Container",
+      "service_name": "Payment Webhook Relay",
+      "region": "sim-ap-south-1c",
+      "ip_address": "10.24.22.31",
+      "in_load_balancer": true,
+      "image": "xyz/payment-relay:1.4.0",
+      "config_hash": "sha256:corrupt88b12a7e4f9910c3e65a21d",
+      "open_ports": [8444, 6667],
+      "running_processes": ["containerd-shim", "payment-relay", "beacon_agent"],
+      "cpu_percent": 61.9,
+      "memory_percent": 59.4,
+      "health_checks": {
+        "http_health": "FAIL",
+        "webhook_sig": "FAIL"
+      },
+      "event_note": "Compromised relay with persistent signing key mismatch; triggers fail-closed isolation when post-rebuild validation fails",
+      "simulate_validation_failure": true
+    }
+  ]
+}

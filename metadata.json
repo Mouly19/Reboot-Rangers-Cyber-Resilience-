@@ -1,0 +1,8 @@
+{
+  "name": "XYZ Cyber Resilience — Self-Healing Infrastructure",
+  "description": "Autonomous threat detection, quarantine, baseline restoration, validation, and fail-closed rollback platform for Reboot Rangers Industries infrastructure.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
